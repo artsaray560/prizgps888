@@ -1,1 +1,283 @@
-# prizgps888
+# 🤖 Telegram Gift Bot & Marketplace
+
+Готовий до продажу Telegram бот для управління подарунками та маркетплейсом с Next.js фронтенд-додатком.
+
+**⚡ Повністю налаштовується через один файл конфігурації - код не потрібно змінювати!**
+
+> **Новинка**: 📝 Конфігурація повністю рефакторена! Див. [CONFIGURATION_SUMMARY.md](CONFIGURATION_SUMMARY.md)
+
+## 📋 Зміст
+
+- [Для покупців](#для-покупців) - 👈 Почніть звідси
+- [Для розробників](#для-розробників)
+- [Особливості](#особливості)
+- [Структура проекту](#структура-проекту)
+- [Документація](#документація)
+- [Вимоги](#вимоги)
+
+## 👥 Для покупців
+
+**Хочете запустити бота зі своїми параметрами?** Див. **[QUICK_START_SETUP.md](QUICK_START_SETUP.md)** (5 хвилин)
+
+Три простих кроки:
+1. Скопіюйте `scripts/settings.json.example` → `scripts/settings.json`
+2. Заповніть дані (токен, API, ссилки)
+3. Запустіть `python scripts/main3.py`
+
+✅ Бота готово до роботи!
+
+## 👨‍💻 Для розробників
+
+Хочете розвивати або модифікувати проект?
+
+1. [SETUP_GUIDE.md](SETUP_GUIDE.md) - Детальна інструкція
+2. [scripts/CONFIGURATION.md](scripts/CONFIGURATION.md) - Налаштування параметрів
+3. Додавайте нові параметри в `settings.json` - все працюватиме автоматично!
+
+> **Інженерам**: Спочатку прочитайте [CONFIGURATION_SUMMARY.md](CONFIGURATION_SUMMARY.md) для розуміння архітектури конфігурації
+
+## ✨ Особливості
+
+- 🤖 **Telegram бот** для управління подарунками
+- 💫 **NFT интеграция** - сканування та конвертація подарунків
+- 🎁 **Трансфер подарунків** - обмін унікальними NFT
+- 📱 **Next.js фронтенд** - сучасне веб-приложення
+- 🔐 **Telegram Login Widget** - безпечна автентифікація
+- ⚙️ **Динамічна конфігурація** - налаштуйте всього один файл
+- 🔒 **Безпечна** - чутлива дані в .gitignore
+- 🚀 **Готово до Vercel** - розгорніть за хвилину
+
+## 📁 Структура проекту
+
+```
+rew/
+├── scripts/
+│   ├── main3.py              # 🤖 Основний Telegram бот
+│   ├── settings.json          # ⚠️ ВАША конфігурація (Git-ігнорирується)
+│   ├── settings.json.example  # 📋 Шаблон конфігурації
+│   ├── requirements.txt       # 📦 Python залежності
+│   ├── bot.db                 # 🗄️ База даних (Git-ігнорирується)
+│   └── ...
+├── app/                       # 🌐 Next.js фронтенд
+│   ├── page.tsx               # Головна сторінка
+│   ├── layout.tsx             # Базовий макет
+│   ├── api/                   # REST API endpoints
+│   └── ...
+├── components/                # 🎨 React компоненти
+├── lib/                       # 🛠️ Утиліти та хелпери
+│   └── auth-store.ts          # Зберігання користувачів
+├── BUYER_GUIDE.md             # 👤 Для покупців
+├── SETUP_GUIDE.md             # 📚 Детальна інструкція
+├── scripts/CONFIGURATION.md   # ⚙️ Налаштування параметрів
+├── README.md                  # Цей файл
+└── ...
+```
+
+## 🚀 Швидкий старт
+
+### Для користувачів (покупців)
+```bash
+# 1. Скопіюйте конфігурацію
+cp scripts/settings.json.example scripts/settings.json
+
+# 2. Відредагуйте settings.json зі своїми даними
+nano scripts/settings.json
+
+# 3. Запустіть бота
+python scripts/main3.py
+```
+
+**👉 Детальна інструкція в [BUYER_GUIDE.md](BUYER_GUIDE.md)**
+
+### Для розробників
+```bash
+# Встановіть залежності
+pip install -r requirements.txt
+npm install
+
+# Запустіть бота
+python scripts/main3.py
+
+# У іншому терміналі - запустіть фронтенд
+npm run dev
+```
+
+**👉 Детальна інструкція в [SETUP_GUIDE.md](SETUP_GUIDE.md)**
+
+## 📚 Документація
+
+| Документ | Для кого | Час | Зміст |
+|----------|----------|------|-------|
+| [QUICK_START_SETUP.md](QUICK_START_SETUP.md) | 👤 Новачків | 5 хв | Швидкий старт за 5 хвилин |
+| [BUYER_GUIDE.md](BUYER_GUIDE.md) | 👤 Покупців | 10 хв | Повна інструкція для запуску |
+| [SETUP_GUIDE.md](SETUP_GUIDE.md) | 👨‍💻 Розробників | 30 хв | Детальна інструкція з розвитком |
+| [scripts/CONFIGURATION.md](scripts/CONFIGURATION.md) | ⚙️ Всім | 15 хв | Опис всіх параметрів конфігурації |
+| [IMPLEMENTATION_SUMMARY.md](IMPLEMENTATION_SUMMARY.md) | 📖 Архітектура | 20 хв | Огляд реалізації |
+
+## ❓ Часті питання
+
+### Як змінити токен бота?
+Просто оновіть `bot_token` в `scripts/settings.json` - переразу запустіть бота.
+
+### Як додати нового адміністратора?
+Додайте ID в `admin_ids` масив у `scripts/settings.json`.
+
+### Як розгорнути на сервері?
+1. Скопіюйте проект
+2. Налаштуйте `scripts/settings.json` 
+3. Запустіть `python scripts/main3.py` через screen/systemd
+
+### Як розгорнути фронтенд?
+Приложение готово для Vercel:
+```bash
+npx vercel --prod
+```
+
+### Це безпечно продавати?
+**Так!** Все налаштовується через конфіг:
+- Без изменения кода
+- Всі секрети в `.gitignore`
+- Кожен клієнт має власні credentials
+
+## 🔐 Безпека
+
+- ✅ `settings.json` **автоматично ігнорирується Git**
+- ✅ Не коміть приватні ключі
+- ✅ Використовуйте окремі токени для кожного бота
+- ✅ Берегіть `api_hash` та `bot_token`
+
+## 📋 Вимоги
+
+### Для бота
+- Python 3.8+
+- pip або conda
+- Telegram Bot Token
+- Telegram API ID & Hash
+
+### Для фронтенду
+- Node.js 16+
+- npm або pnpm
+
+## 💡 Як почати розробку
+
+1. **Читайте конфігурацію:**
+   ```python
+   webapp_url = SETTINGS['webapp_url']
+   admin_ids = SETTINGS.get('admin_ids', [])
+   ```
+
+2. **Додавайте нові параметри:**
+   - Додайте в `settings.json`
+   - Читайте через `SETTINGS['param_name']`
+   - Готово!
+
+3. **Тестуйте локально:**
+   ```json
+   { "webapp_url": "http://localhost:3000" }
+   ```
+
+## 🎯 Наступні кроки
+
+- [ ] Налаштуйте `scripts/settings.json` зі своїми даними
+- [ ] Запустіть бота: `python scripts/main3.py`
+- [ ] Відкрийте бота в Telegram і перевірте функціональність
+- [ ] Розгорніть фронтенд на Vercel
+- [ ] Готово до продажу!
+
+## 📞 Потрібна допомога?
+
+1. Перевірьте [BUYER_GUIDE.md](BUYER_GUIDE.md)
+2. Читайте [scripts/CONFIGURATION.md](scripts/CONFIGURATION.md)
+3. Перевірте логи: `tail scripts/bot.log`
+
+---
+
+**Версія:** 5.0  
+**Статус:** ✅ Готово до продажу  
+**Останнє оновлення:** 2026-01-01
+
+**Коротко:**
+
+```bash
+# Перейти в папку скриптів
+cd scripts
+
+# Встановити залежності
+pip install -r requirements.txt
+
+# Запустити бота
+# Windows:
+.\start.bat
+
+# Linux/Mac:
+chmod +x run_bot.sh
+./run_bot.sh
+```
+
+### 2. Запуск фронтенду
+
+```bash
+# Встановити залежності
+pnpm install
+
+# Розробка
+pnpm dev
+
+# Prodakshen
+pnpm build
+pnpm start
+```
+
+### 3. Деплой
+
+Див. [DEPLOYMENT.md](docs/DEPLOYMENT.md) для інструкцій з деплою на Vercel та налаштування бота.
+
+## 📚 Документація
+
+- [Getting Started](docs/GETTING_STARTED.md) - Локальне налаштування
+- [Deployment Guide](docs/DEPLOYMENT.md) - Деплой на Vercel
+- [Bot Configuration](docs/BOT_SETUP.md) - Налаштування бота
+- [API Documentation](docs/API_DOCUMENTATION.md) - API маршрути
+
+## 📋 Вимоги
+
+### Для бота
+- Python 3.9+
+- pip або poetry
+- Telegram Bot Token
+- Telegram API credentials
+
+### Для фронтенду
+- Node.js 18+
+- pnpm або npm
+
+## ⚙️ Налаштування
+
+1. **Bot Token**: Отримайте від [@BotFather](https://t.me/botfather)
+2. **API ID & Hash**: Отримайте від [my.telegram.org](https://my.telegram.org)
+3. **Redis** (опційно): Для сесій та кешування
+
+Див. [BOT_SETUP.md](docs/BOT_SETUP.md) для деталей.
+
+## 🛠️ Розробка
+
+```bash
+# Запустити обидві частини одночасно
+# Terminal 1 - Фронтенд
+pnpm dev
+
+# Terminal 2 - Бот
+cd scripts && ./start.bat
+```
+
+## 📝 Ліцензія
+
+MIT
+
+## 👤 Автор
+
+Telegram: [@yura0](https://t.me/yura0)
+
+---
+
+**Потребуєте допомоги?** Див. документацію в папці `docs/` або звертайтесь до розробника.
